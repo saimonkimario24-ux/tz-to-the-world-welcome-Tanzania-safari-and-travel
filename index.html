@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TZ to the World | Welcome Tanzania Safaris & Travel</title>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --secondary: #2d6a4f;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --light: #f8f9fa;
+      --dark: #1f2937;
+      --gray: #6b7280;
+      --white: #ffffff;
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--primary);
+      color: var(--white);
+      font-size: 0.85rem;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-bar a {
+      color: #fde68a;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    /* NAVBAR */
+    header {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 5%;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo span {
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* MOBILE MENU TOGGLE */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 4px;
+      display: block;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* DROPDOWN */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--white);
+      min-width: 250px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      border-radius: 6px;
+      padding: 8px 0;
+      z-index: 1001;
+      border-top: 3px solid var(--accent);
+    }
+
+    .dropdown-menu li {
+      list-style: none;
+    }
+
+    .dropdown-menu a {
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border-bottom: 1px solid #f1f1f1;
+    }
+
+    .dropdown-menu a:hover {
+      background: #fef3c7;
+      color: var(--primary);
+    }
+
+    .nav-links li:hover > .dropdown-menu {
+      display: block;
+    }
+
+    .btn-pay {
+      background: var(--secondary);
+      color: var(--white) !important;
+      padding: 8px 16px !important;
+      border-radius: 5px;
+    }
+
+    .btn-pay:hover {
+      background: var(--primary);
+    }
+
+    /* HERO SLIDER */
+    .hero {
+      position: relative;
+      height: 82vh;
+      min-height: 520px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide img,
+    .slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.68);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 50%;
+      left: 8%;
+      transform: translateY(-50%);
+      background: rgba(27, 67, 50, 0.88);
+      color: var(--white);
+      padding: 32px;
+      border-radius: 10px;
+      max-width: 540px;
+      border-left: 6px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      z-index: 10;
+    }
+
+    .hero-tag {
+      background: var(--accent);
+      color: var(--white);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      border-radius: 4px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .hero-overlay h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .hero-overlay p {
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+      color: #e5e7eb;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      padding: 11px 22px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--white);
+      color: var(--white);
+      padding: 9px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      text-decoration: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      font-size: 1.8rem;
+      padding: 12px 16px;
+      cursor: pointer;
+      z-index: 20;
+      border-radius: 4px;
+    }
+
+    .slider-arrow:hover {
+      background: var(--accent);
+    }
+
+    .prev-slide { left: 15px; }
+    .next-slide { right: 15px; }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 20;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 60px 5%;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--gray);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* FILTER TABS */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border: 1px solid var(--secondary);
+      background: var(--white);
+      color: var(--primary);
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* CARDS GRID */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #d1fae5;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-bottom: 15px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #eee;
+      padding-top: 12px;
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    /* GOOGLE ACCOMMODATION SEARCH BOX */
+    .google-search-banner {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 30px;
+      border-radius: 12px;
+      margin-top: 35px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .google-search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .google-search-controls select,
+    .google-search-controls input {
+      padding: 11px 14px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    /* INFO BOXES */
+    .info-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .info-box {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--secondary);
+    }
+
+    .info-box h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    /* BOOKING FORM */
+    .booking-container {
+      background: var(--white);
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #f9fafb;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .checkbox-group label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111827;
+      color: #d1d5db;
+      padding: 50px 5% 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      max-width: 1400px;
+      margin: auto;
+      margin-bottom: 30px;
+    }
+
+    footer h4 {
+      color: var(--white);
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer ul li {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #9ca3af;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #374151;
+      padding-top: 20px;
+      font-size: 0.85rem;
+    }
+
+    /* MODALS */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: var(--white);
+      max-width: 950px;
+      margin: 30px auto;
+      border-radius: 10px;
+      padding: 28px;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.6rem;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--dark);
+    }
+
+    .admin-section {
+      border: 1px solid #e5e7eb;
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      background: #f9fafb;
+    }
+
+    .admin-section h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 6px;
+    }
+
+    .admin-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border: 1px solid #e5e7eb;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .btn-sm {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    /* RESPONSIVE MEDIA QUERIES FOR MOBILE */
+    @media (max-width: 960px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: var(--white);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        padding: 15px 5%;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        border-top: none;
+        padding-left: 15px;
+      }
+      .hero-overlay {
+        left: 5%;
+        right: 5%;
+        padding: 20px;
+      }
+      .hero-overlay h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <div class="top-bar">
+    <div>
+      <span>📧 theworldtzto@gmail.com</span> |
+      <span>📞 +255 663 986 361</span> |
+      <span>🕒 Mon - Sun: 07:00 AM - 10:00 PM EAT</span>
+    </div>
+    <div class="top-bar-right">
+      <a href="#social-footer">Facebook</a>
+      <a href="#social-footer">Instagram</a>
+      <a href="https://wa.me/255663986361" target="_blank">WhatsApp (+255 663 986 361)</a>
+      <a href="#magazine-modal" onclick="openMagazineModal()">📖 Travel & Payment Magazine</a>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION BAR -->
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="logo">
+        TZ TO THE WORLD
+        <span>Welcome Tanzania Safaris</span>
+      </a>
+
+      <!-- MOBILE MENU TOGGLE -->
+      <button class="menu-toggle" onclick="toggleMobileMenu()">&#8942;</button>
+
+      <ul class="nav-links" id="navLinksList">
+        <!-- HOME TAB CONTAINING ABOUT US, BLOG, NEWS, CONTACT & ADMIN -->
+        <li>
+          <a href="#home">Home ⠇▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#trending">Blog & Trending News</a></li>
+            <li><a href="#booking">Contact Us & Booking</a></li>
+            <li><a href="#packages">Offer & Special Packages</a></li>
+            <li><a href="#transport">Car Hire, Rent, Transfer & Taxi</a></li>
+            <li><a href="#accommodation">Accommodation (Airbnb, Hotels, Villas)</a></li>
+            <li><a href="#flights-sgr">Flight & SGR Booking (TZ)</a></li>
+            <li><a href="#" onclick="openAdminLogin()">⚙️ Owner / Admin Dashboard</a></li>
+          </ul>
+        </li>
+
+        <!-- SAFARI PACKAGES DROPDOWN -->
+        <li>
+          <a href="#packages">Safari Packages ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#packages" onclick="filterPackages('Tanzania')">Tanzania (Northern, Southern & Western)</a></li>
+            <li><a href="#packages" onclick="filterPackages('Kenya')">Kenya (Maasai Mara & City Bus Tour)</a></li>
+            <li><a href="#packages" onclick="filterPackages('Uganda')">Uganda (Queen Elizabeth)</a></li>
+            <li><a href="#packages" onclick="filterPackages('Zanzibar')">Zanzibar Beach & Historical Sites</a></li>
+            <li><a href="#packages" onclick="filterPackages('DayTrip')">Day Trip Packages (1–21 Days)</a></li>
+            <li><a href="#packages" onclick="filterPackages('Mix')">Mix Packages (2+ Activities)</a></li>
+          </ul>
+        </li>
+
+        <!-- SPECIAL PACKAGES DROPDOWN -->
+        <li>
+          <a href="#special-packages">Special Packages ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#special-packages">Meetings & Conferences</a></li>
+            <li><a href="#special-packages">Ceremonies (Weddings, Birthdays & Events)</a></li>
+            <li><a href="#special-packages">Honeymoon Packages</a></li>
+            <li><a href="#packages" onclick="filterPackages('Budget')">Mid-Range & Budget Offer Packages</a></li>
+          </ul>
+        </li>
+
+        <!-- SERVICES DROPDOWN -->
+        <li>
+          <a href="#transport">Services ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#transport">Car Hire, Rental, Transfer & Taxi</a></li>
+            <li><a href="#accommodation">Accommodation & Restaurants</a></li>
+            <li><a href="#flights-sgr">Flight & SGR Train Booking</a></li>
+            <li><a href="#agents">Find Social Media Agent</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#booking" class="btn-pay" onclick="openMagazineModal()">Pay Online</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO BACKGROUND & OFFER OVERLAY -->
+  <div class="hero" id="home">
+    <div id="hero-slides-container"></div>
+
+    <div class="hero-overlay">
+      <span class="hero-tag" id="hero-badge">Featured Safari Offer</span>
+      <h1 id="hero-title">11 Days Kenya and Tanzania Exciting Safari</h1>
+      <p id="hero-desc">
+        Experience the Great Migration in Serengeti & Maasai Mara, Ngorongoro Crater, and pristine Zanzibar beaches with trusted local experts.
+      </p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">Book Now</a>
+        <a href="#packages" class="btn-outline">Explore All Packages</a>
+      </div>
+    </div>
+
+    <button class="slider-arrow prev-slide" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="slider-arrow next-slide" onclick="changeSlide(1)">&#10095;</button>
+    <div class="slider-dots" id="hero-dots"></div>
+  </div>
+
+  <!-- ABOUT US & INSTRUCTIONS -->
+  <section id="about">
+    <div class="section-title">
+      <h2>Welcome to TZ to the World</h2>
+      <p>Your gateway to East Africa's iconic wildlife circuits, cultural heritage, mountains, and turquoise Indian Ocean coastlines.</p>
+    </div>
+    <div class="info-split">
+      <div class="info-box">
+        <h3>Who We Are</h3>
+        <p>
+          <strong>TZ to the World</strong> is a premier East African tour and travel operator specializing in tailor-made safaris across <strong>Tanzania, Kenya, Uganda, and Zanzibar</strong>. Contact us at <strong>theworldtzto@gmail.com</strong>. Whether you are seeking a luxury wildlife expedition, a group camping safari, a Kilimanjaro climb, or seamless airport/SGR transfers, we handle every detail.
+        </p>
+      </div>
+      <div class="info-box">
+        <h3>Instructions on Packages (1 – 21 Days)</h3>
+        <p>
+          • <strong>Flexible Duration:</strong> Choose from 1-day excursions up to 21-day cross-border expeditions.<br />
+          • <strong>Mix Packages:</strong> Combine 2 or more activities (Game Drive + Hiking + Cultural Tour + Beach).<br />
+          • <strong>Tiers Available:</strong> All packages curated for premium service quality.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFARI PACKAGES & BEACH -->
+  <section id="packages" style="background: #eef2f1; max-width: 100%; padding-left: 5%; padding-right: 5%;">
+    <div style="max-width: 1400px; margin: auto;">
+      <div class="section-title">
+        <h2>Safari Packages, Beach & Circuits</h2>
+        <p>Explore Tanzania (Northern, Southern & Western Circuits), Kenya, Uganda, Zanzibar, Day Trips, and Mix Packages.</p>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterPackages('All', this)">All Packages</button>
+        <button class="tab-btn" onclick="filterPackages('Tanzania', this)">Tanzania Circuits</button>
+        <button class="tab-btn" onclick="filterPackages('Kenya', this)">Kenya (Mara & Bus Tour)</button>
+        <button class="tab-btn" onclick="filterPackages('Uganda', this)">Uganda (Queen Elizabeth)</button>
+        <button class="tab-btn" onclick="filterPackages('Zanzibar', this)">Zanzibar Beach & History</button>
+        <button class="tab-btn" onclick="filterPackages('Mix', this)">Mix & Day Trips (1-21 Days)</button>
+        <button class="tab-btn" onclick="filterPackages('Budget', this)">Special Offers</button>
+      </div>
+
+      <div class="grid-3" id="packages-grid"></div>
+    </div>
+  </section>
+
+  <!-- SPECIAL PACKAGES -->
+  <section id="special-packages">
+    <div class="section-title">
+      <h2>Special Event & Celebration Packages</h2>
+      <p>Click any special package below for full details or to request a custom setup.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="Corporate Meetings" />
+        <div class="card-body">
+          <span class="badge">Corporate & Groups</span>
+          <h3>Meetings & Conferences</h3>
+          <p>Full conference logistics, executive venues in Dar es Salaam, Arusha, or Zanzibar, airport transfers, and post-meeting safari retreats.</p>
+          <div class="card-footer">
+            <span class="price">Custom Quote</span>
+            <a href="#booking" class="btn-primary" onclick="preselectService('Special Package - Meeting')">Inquire Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Ceremonies Weddings Birthdays" />
+        <div class="card-body">
+          <span class="badge">Celebrations</span>
+          <h3>Ceremonies (Weddings, Birthdays & Events)</h3>
+          <p>Destination bush weddings, beachfront birthday celebrations, anniversaries, and private family events arranged end-to-end.</p>
+          <div class="card-footer">
+            <span class="price">Custom Quote</span>
+            <a href="#booking" class="btn-primary" onclick="preselectService('Special Package - Ceremony')">Plan Event</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80" alt="Honeymoon" />
+        <div class="card-body">
+          <span class="badge">Romantic Getaway</span>
+          <h3>Honeymoon Packages</h3>
+          <p>Private luxury tented camps in Serengeti paired with sunset dhow cruises and beachfront villas in Zanzibar.</p>
+          <div class="card-footer">
+            <span class="price">Custom Quote</span>
+            <a href="#booking" class="btn-primary" onclick="preselectService('Special Package - Honeymoon')">Book Honeymoon</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAR HIRE, RENTAL, TRANSFERS & TAXI -->
+  <section id="transport" style="background: #eef2f1; max-width: 100%; padding-left: 5%; padding-right: 5%;">
+    <div style="max-width: 1400px; margin: auto;">
+      <div class="section-title">
+        <h2>Car Hire, Rental, Transfers & Taxi</h2>
+        <p>Reliable vehicles with professional drivers for airport pickups, city rides, group shuttles, and off-road safaris.</p>
+      </div>
+      <div class="grid-3" id="transport-grid"></div>
+    </div>
+  </section>
+
+  <!-- ACCOMMODATION & GOOGLE LIVE SEARCH -->
+  <section id="accommodation">
+    <div class="section-title">
+      <h2>Accommodation & Local Dining</h2>
+      <p>Hotels, Safari Lodges, Apartments & Villas, Tented Camps, Airbnb stays, and Traditional Restaurants.</p>
+    </div>
+
+    <div class="grid-3" id="accommodation-grid"></div>
+
+    <!-- DIRECT GOOGLE ACCOMMODATION SEARCH WIDGET -->
+    <div class="google-search-banner">
+      <div style="max-width: 480px;">
+        <h3>🔍 Search More Accommodation Directly on Google</h3>
+        <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 4px;">
+          Select an accommodation type and town/city (e.g., <em>Airbnb at Morogoro</em>) to open live Google search results immediately.
+        </p>
+      </div>
+      <div class="google-search-controls">
+        <select id="g-acc-type">
+          <option value="Airbnb">Airbnb</option>
+          <option value="Hotel">Hotel</option>
+          <option value="Safari Lodge">Safari Lodge</option>
+          <option value="Villa">Villa</option>
+          <option value="Tented Camp">Tented Camp</option>
+          <option value="Restaurant">Restaurant</option>
+        </select>
+        <input type="text" id="g-acc-location" value="Morogoro" placeholder="Enter city or park (e.g. Morogoro, Arusha, Zanzibar)" />
+        <button class="btn-primary" onclick="searchGoogleAccommodation()">More Search on Google ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLIGHT BOOKING, SGR TRAIN & MAGAZINE -->
+  <section id="flights-sgr" style="background: #eef2f1; max-width: 100%; padding-left: 5%; padding-right: 5%;">
+    <div style="max-width: 1400px; margin: auto;">
+      <div class="section-title">
+        <h2>Flight Booking, SGR Train & Payment Guide</h2>
+        <p>Seamless domestic & international ticketing plus our digital travel & payment magazine.</p>
+      </div>
+      <div class="info-split">
+        <div class="info-box">
+          <h3>✈️ Domestic & International Flight Booking</h3>
+          <p>
+            We arrange bush flights directly into Serengeti, Nyerere (Selous), Ruaha, Kilimanjaro (JRO), Dar es Salaam (DAR), and Zanzibar (ZNZ) with trusted carriers (Air Tanzania, Precision Air, Coastal Aviation, Auric Air).
+          </p>
+          <br />
+          <a href="#booking" class="btn-primary" onclick="preselectService('Flight or SGR Booking')">Request Flight Ticket</a>
+        </div>
+
+        <div class="info-box">
+          <h3>🚆 Tanzania SGR Electric Train Booking</h3>
+          <p>
+            Book Standard Gauge Railway (SGR) express tickets connecting <strong>Dar es Salaam – Morogoro – Dodoma</strong> in Economy, Business, or Royal Class with station transfer included.
+          </p>
+          <br />
+          <a href="#booking" class="btn-primary" onclick="preselectService('Flight or SGR Booking')">Book SGR Train</a>
+        </div>
+
+        <div class="info-box" id="agents">
+          <h3>📖 Special Magazine & Social Media Agents</h3>
+          <p>
+            Read our interactive <strong>TZ to the World Magazine</strong> covering package itineraries, accepted payment methods (Visa/Mastercard, Mobile Money, Bank Wire), and verified social media tour agents. Email us at <strong>theworldtzto@gmail.com</strong>.
+          </p>
+          <br />
+          <button class="btn-primary" onclick="openMagazineModal()">Open Magazine & Payment Guide</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS -->
+  <section id="reviews">
+    <div class="section-title">
+      <h2>Customer Reviews</h2>
+      <p>Verified stories from travelers who explored East Africa with TZ to the World.</p>
+    </div>
+    <div class="grid-3" id="reviews-grid"></div>
+  </section>
+
+  <!-- TRENDING TOURISM NEWS (BLOG) -->
+  <section id="trending" style="background: #eef2f1; max-width: 100%; padding-left: 5%; padding-right: 5%;">
+    <div style="max-width: 1400px; margin: auto;">
+      <div class="section-title">
+        <h2>Blogs & Trending East Africa Tourism News</h2>
+        <p>Latest updates across Tanzania, Kenya, Uganda, and Zanzibar.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-body">
+            <span class="badge">Tanzania & Kenya</span>
+            <h3>Great Wildebeest Migration River Crossings</h3>
+            <p>Peak herds are gathering between Northern Serengeti and Kenya's Maasai Mara. Book 4x4 safari slots early for prime river-crossing camps.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="badge">Tanzania Transport</span>
+            <h3>SGR Electric Train Boosts Mikumi & Morogoro Trips</h3>
+            <p>Travelers can now take the morning SGR train from Dar es Salaam to Morogoro in under 2 hours and connect straight to Mikumi National Park.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="badge">Uganda & Zanzibar</span>
+            <h3>Primate Trekking & Spice Island Combos</h3>
+            <p>Direct regional flights now make it easier than ever to combine Queen Elizabeth National Park in Uganda with Stone Town & Nungwi beaches in Zanzibar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION & BOOKING FORM -->
+  <section id="booking">
+    <div class="section-title">
+      <h2>Reservation & Custom Trip Booking</h2>
+      <p>Fill in your travel preferences below and our safari specialists will respond via <strong>theworldtzto@gmail.com</strong> or WhatsApp.</p>
+    </div>
+
+    <form class="booking-container" id="reservationForm" onsubmit="submitReservation(event)">
+      <div class="form-grid">
+        <!-- Type of Service -->
+        <div class="form-group">
+          <label>1. Type of Service *</label>
+          <select id="serviceType" required>
+            <option value="">-- Select Service --</option>
+            <option value="Tour Safari">Tour Safari</option>
+            <option value="Accommodation">Accommodation</option>
+            <option value="Car Hire / Transfer">Car Hire, Rental or Transfer</option>
+            <option value="Flight or SGR Booking">Flight or SGR Booking in TZ</option>
+            <option value="Mix Package">Mix Package</option>
+            <option value="Special Package - Meeting">Special Package (Meeting / Conference)</option>
+            <option value="Special Package - Ceremony">Special Package (Ceremony / Wedding / Birthday)</option>
+            <option value="Special Package - Honeymoon">Special Package (Honeymoon)</option>
+          </select>
+        </div>
+
+        <!-- Package Tier -->
+        <div class="form-group">
+          <label>2. Package Tier *</label>
+          <select id="packageTier" required>
+            <option value="Luxury Package">Luxury Package</option>
+            <option value="Mid-Range Package">Mid-Range Package</option>
+            <option value="Budget Package">Budget Offer Package</option>
+          </select>
+        </div>
+
+        <!-- Hiking / Climbing -->
+        <div class="form-group">
+          <label>3. Hiking / Mountain Climbing (Optional)</label>
+          <select id="hikingChoice">
+            <option value="None">None</option>
+            <option value="Mt. Kilimanjaro">Mt. Kilimanjaro</option>
+            <option value="Mt. Meru">Mt. Meru</option>
+            <option value="Uluguru Mountains">Uluguru Mountains (Morogoro)</option>
+            <option value="Empakaai / Olmoti Crater">Empakaai / Olmoti Crater Hike (Inside Ngorongoro)</option>
+          </select>
+        </div>
+
+        <!-- National Parks (Optional with None) -->
+        <div class="form-group">
+          <label>4. Tour Safari Destination / National Park (Optional)</label>
+          <select id="parkChoice">
+            <option value="None">None</option>
+            <option value="Multiple Parks">Multiple National Parks</option>
+            <option value="Serengeti National Park">Serengeti National Park (Northern Circuit)</option>
+            <option value="Ngorongoro Conservation Area">Ngorongoro Crater (Northern Circuit)</option>
+            <option value="Tarangire & Lake Manyara">Tarangire & Lake Manyara</option>
+            <option value="Mikumi National Park">Mikumi National Park (Southern Circuit)</option>
+            <option value="Nyerere (Selous) & Ruaha">Nyerere (Selous) & Ruaha</option>
+            <option value="Katavi & Mahale">Katavi & Mahale (Western Circuit)</option>
+            <option value="Maasai Mara (Kenya)">Maasai Mara & Nairobi City Tour (Kenya)</option>
+            <option value="Queen Elizabeth (Uganda)">Queen Elizabeth National Park (Uganda)</option>
+            <option value="Zanzibar Beach & Stone Town">Zanzibar Beach & Historical Sites</option>
+          </select>
+        </div>
+
+        <!-- Preferred Accommodation (Optional with None) -->
+        <div class="form-group">
+          <label>5. Preferred Accommodation (Optional)</label>
+          <select id="accChoice">
+            <option value="None">None</option>
+            <option value="Hotel">Hotel</option>
+            <option value="Safari Lodge">Safari Lodge</option>
+            <option value="Airbnb">Airbnb</option>
+            <option value="Villa">Villa</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Campsite / Tented Camp">Campsite / Tented Camp</option>
+          </select>
+        </div>
+
+        <!-- Transport Type (With None) -->
+        <div class="form-group">
+          <label>6. Car Hire / Rental / Transfer Vehicle (Optional)</label>
+          <select id="vehicleChoice">
+            <option value="None">None</option>
+            <option value="4x4 Safari Vehicle">4x4 Safari Vehicle</option>
+            <option value="Coaster Bus">Coaster Bus (More than 10 guests)</option>
+            <option value="Alphard Van">Executive Van (Alphard)</option>
+            <option value="Taxi">Taxi</option>
+          </select>
+        </div>
+
+        <!-- Days Spending -->
+        <div class="form-group">
+          <label>7. Days of Spending (Duration) *</label>
+          <input type="number" id="daysSpending" min="1" max="60" value="5" required />
+        </div>
+
+        <!-- Number of Parks or Guests -->
+        <div class="form-group">
+          <label>8. Number of Guests / Parks *</label>
+          <input type="text" id="guestsParks" placeholder="e.g., 4 Guests, 3 Parks" required />
+        </div>
+
+        <!-- Age (Optional) -->
+        <div class="form-group">
+          <label>9. Age Group (Optional)</label>
+          <input type="text" id="guestAge" placeholder="Optional" />
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>10. Email Address (We will reply to theworldtzto@gmail.com) *</label>
+          <input type="email" id="guestEmail" placeholder="you@example.com" required />
+        </div>
+
+        <!-- Contact Phone / WhatsApp -->
+        <div class="form-group">
+          <label>11. Contact Phone / WhatsApp *</label>
+          <input type="tel" id="guestContact" placeholder="+255 663 986 361" required />
+        </div>
+      </div>
+
+      <!-- Mix Package Activities Checkboxes -->
+      <div class="form-group" style="margin-top: 18px;">
+        <label>12. Mix Package Activities (Select all that apply)</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="activities" value="Game Drive" checked /> Game Drive</label>
+          <label><input type="checkbox" name="activities" value="City Tour" /> City Tour</label>
+          <label><input type="checkbox" name="activities" value="Historical Site" /> Historical Site</label>
+          <label><input type="checkbox" name="activities" value="Beach" /> Beach</label>
+          <label><input type="checkbox" name="activities" value="Mountain Climbing" /> Mountain Climbing</label>
+          <label><input type="checkbox" name="activities" value="Walking Safari" /> Walking Game Safari</label>
+          <label><input type="checkbox" name="activities" value="Cultural Site" /> Cultural Site</label>
+          <label><input type="checkbox" name="activities" value="Culinary (Traditional Food)" /> Culinary (Vyakula vya Asili)</label>
+        </div>
+      </div>
+
+      <!-- Other Information -->
+      <div class="form-group" style="margin-top: 18px;">
+        <label>13. Other Information / Special Requests</label>
+        <textarea id="otherInfo" rows="3" placeholder="Tell us about dietary needs, flight numbers, SGR times, or special celebration details..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary" style="margin-top: 22px; width: 100%; font-size: 1.05rem; padding: 14px;">
+        Submit Reservation Request
+      </button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="social-footer">
+    <div class="footer-grid">
+      <div>
+        <h4>About TZ to the World</h4>
+        <p style="font-size: 0.9rem; line-height: 1.7;">
+          Welcome Tanzania! We connect travelers from around the globe to authentic East African safaris, Kilimanjaro climbs, Zanzibar beaches, SGR rail adventures, and reliable local transport. Email: theworldtzto@gmail.com | WhatsApp: +255 663 986 361.
+        </p>
+      </div>
+
+      <div>
+        <h4>Quick Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#packages">Tanzania, Kenya, Uganda & Zanzibar</a></li>
+          <li><a href="#special-packages">Meetings, Ceremonies & Honeymoon</a></li>
+          <li><a href="#accommodation">Accommodation & Google Search</a></li>
+          <li><a href="#flights-sgr">Flight & SGR Train Booking</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Social Media & Agents</h4>
+        <ul>
+          <li><a href="https://instagram.com" target="_blank">Instagram: @tztotheworld</a></li>
+          <li><a href="https://facebook.com" target="_blank">Facebook: TZ to the World Safaris</a></li>
+          <li><a href="https://wa.me/255663986361" target="_blank">WhatsApp: +255 663 986 361</a></li>
+          <li><a href="#" onclick="openMagazineModal()">Digital Payment & Tour Magazine</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Latest Posts & Packages</h4>
+        <ul id="footer-latest-posts"></ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 TZ to the World — Welcome Tanzania Safaris. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- SPECIAL MAGAZINE & PAYMENT MODAL -->
+  <div class="modal" id="magazineModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('magazineModal')">&times;</button>
+      <h2 style="color: var(--primary); margin-bottom: 10px;">📖 TZ to the World — Official Travel & Payment Magazine</h2>
+      <p style="color: var(--gray); margin-bottom: 20px;">Everything you need to know about our packages, payment methods, and verified social media agents.</p>
+
+      <div class="admin-section">
+        <h3>1. How to Pay Safely (Online & Local Methods)</h3>
+        <p>
+          • <strong>International Cards:</strong> Visa, MasterCard, and American Express via secure payment link.<br />
+          • <strong>Bank Wire Transfer (SWIFT):</strong> Direct USD / TZS company account invoice.<br />
+          • <strong>Mobile Money (Tanzania):</strong> M-Pesa, Tigo Pesa, Airtel Money Lipa Namba.<br />
+          • <strong>Deposit Policy:</strong> 30% deposit confirms park permits, hotels, and SGR/flight tickets; balance payable before safari start.
+        </p>
+      </div>
+
+      <div class="admin-section">
+        <h3>2. Featured Packages Catalog</h3>
+        <p>
+          • <strong>Tanzania Northern Circuit (5–8 Days):</strong> Serengeti, Ngorongoro, Tarangire, Lake Manyara.<br />
+          • <strong>Tanzania Southern & Western Circuits (3–10 Days):</strong> Mikumi, Nyerere, Ruaha, Katavi & Mahale Chimps.<br />
+          • <strong>Kenya & Uganda Extensions:</strong> Maasai Mara + Nairobi City Bus Tour; Uganda Queen Elizabeth NP.<br />
+          • <strong>Zanzibar Escape (3–7 Days):</strong> Stone Town historical tour, Spice Farms, Prison Island & Nungwi Beach.
+        </p>
+      </div>
+
+      <div class="admin-section">
+        <h3>3. How Tourists Find & Connect With Our Agents</h3>
+        <p>
+          Verify our official social media handles (<strong>@tztotheworld</strong>) or contact us via email at <strong>theworldtzto@gmail.com</strong> or WhatsApp at <strong>+255 663 986 361</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN & MANAGEMENT MODAL -->
+  <div class="modal" id="adminModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('adminModal')">&times;</button>
+
+      <!-- LOGIN VIEW -->
+      <div id="admin-login-view">
+        <h2 style="color: var(--primary); margin-bottom: 10px;">🔒 Owner / Admin Dashboard Login</h2>
+        <p style="color: var(--gray); margin-bottom: 15px;">Enter admin password to manage Background Media, Slide Timing, Safari Packages, Car Hire, Accommodations, and Reviews. (Demo password: <strong>admin123</strong>)</p>
+        <div class="form-group" style="max-width: 360px;">
+          <label>Password</label>
+          <input type="password" id="adminPasswordInput" placeholder="Enter password (admin123)" />
+          <button class="btn-primary" style="margin-top: 12px;" onclick="verifyAdminLogin()">Login to Dashboard</button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD VIEW -->
+      <div id="admin-dashboard-view" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+          <h2 style="color: var(--primary);">⚙️ Admin Management Dashboard</h2>
+          <button class="btn-danger" onclick="logoutAdmin()">Logout</button>
+        </div>
+
+        <!-- 1. HERO BACKGROUND SLIDER MODULE -->
+        <div class="admin-section">
+          <h3>1. Hero Background Management Module</h3>
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="form-group">
+              <label>Upload Image / Short Video [Max 10MB]</label>
+              <input type="file" id="bgFileInput" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" />
+            </div>
+            <div class="form-group">
+              <label>Or Paste Media URL</label>
+              <input type="text" id="bgUrlInput" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label>Overlay Headline</label>
+              <input type="text" id="bgTitleInput" placeholder="e.g., Explore Tanzania" />
+            </div>
+            <div class="form-group">
+              <label>Slide Duration (Seconds)</label>
+              <input type="number" id="slideIntervalInput" min="2" max="30" value="5" onchange="updateSlideTiming()" />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addBackgroundMedia()">+ Add Background Slide</button>
+          <div id="admin-slides-list" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- 2. SAFARI PACKAGES MODULE -->
+        <div class="admin-section">
+          <h3>2. Safari Package Management Module</h3>
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="form-group">
+              <label>Package Title</label>
+              <input type="text" id="pkgTitle" placeholder="e.g., 5 Days Serengeti Safari" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="pkgCategory">
+                <option value="Tanzania">Tanzania</option>
+                <option value="Kenya">Kenya</option>
+                <option value="Uganda">Uganda</option>
+                <option value="Zanzibar">Zanzibar</option>
+                <option value="Mix">Mix & Day Trip</option>
+                <option value="Budget">Mid-Range & Budget</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Badge Tag</label>
+              <input type="text" id="pkgBadge" placeholder="e.g., 5 Days | Northern Circuit" />
+            </div>
+            <div class="form-group">
+              <label>Price</label>
+              <input type="text" id="pkgPrice" placeholder="e.g., From $1,150" />
+            </div>
+            <div class="form-group">
+              <label>Image URL</label>
+              <input type="text" id="pkgImage" value="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80" />
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <input type="text" id="pkgDesc" placeholder="Package highlights..." />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addPackage()">+ Add Safari Package</button>
+          <div id="admin-packages-list" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- 3. CAR HIRE, RENTAL & TRANSFER MODULE -->
+        <div class="admin-section">
+          <h3>3. Car Hire, Rental & Transfer Module</h3>
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="form-group">
+              <label>Vehicle Name</label>
+              <input type="text" id="vehTitle" placeholder="e.g., Executive Alphard Van" />
+            </div>
+            <div class="form-group">
+              <label>Category Tag</label>
+              <input type="text" id="vehBadge" placeholder="e.g., City & Airport" />
+            </div>
+            <div class="form-group">
+              <label>Rental / Trip Price</label>
+              <input type="text" id="vehPrice" placeholder="e.g., From $25 / trip" />
+            </div>
+            <div class="form-group">
+              <label>Image URL</label>
+              <input type="text" id="vehImage" value="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" />
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>Description</label>
+              <input type="text" id="vehDesc" placeholder="Vehicle features..." />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addVehicle()">+ Add / Update Vehicle</button>
+          <div id="admin-vehicles-list" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- 4. ACCOMMODATION MANAGEMENT MODULE -->
+        <div class="admin-section">
+          <h3>4. Accommodation Management Module</h3>
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="form-group">
+              <label>Accommodation Name</label>
+              <input type="text" id="accTitle" placeholder="e.g., Serengeti Luxury Bush Lodge" />
+            </div>
+            <div class="form-group">
+              <label>Badge Tag</label>
+              <input type="text" id="accBadge" placeholder="e.g., Comfort & Luxury" />
+            </div>
+            <div class="form-group">
+              <label>Image URL</label>
+              <input type="text" id="accImage" value="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" />
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label>Description</label>
+              <input type="text" id="accDesc" placeholder="Accommodation amenities..." />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addAccommodation()">+ Add Accommodation</button>
+          <div id="admin-accommodations-list" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- 5. REVIEWS MANAGEMENT -->
+        <div class="admin-section">
+          <h3>5. Customer Reviews Management</h3>
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="form-group">
+              <label>Customer Name & Country</label>
+              <input type="text" id="revAuthor" placeholder="e.g., Sarah M. — UK" />
+            </div>
+            <div class="form-group">
+              <label>Trip Taken</label>
+              <input type="text" id="revTrip" placeholder="e.g., Serengeti Safari" />
+            </div>
+            <div class="form-group">
+              <label>Review Text</label>
+              <input type="text" id="revText" placeholder="Feedback..." />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addReview()">+ Attach Review</button>
+          <div id="admin-reviews-list" style="margin-top: 15px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // MOBILE MENU TOGGLE FUNCTION
+    function toggleMobileMenu() {
+      const list = document.getElementById('navLinksList');
+      list.classList.toggle('active');
+    }
+
+    // INITIAL STATE & LOCALSTORAGE PERSISTENCE
+    const defaultSlides = [
+      { type: 'image', src: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1600&q=80', title: '11 Days Kenya and Tanzania Exciting Safari', desc: 'Witness the Great Migration across Serengeti and Maasai Mara, Ngorongoro Crater, and Tarangire with expert guides.' },
+      { type: 'image', src: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80', title: 'Tanzania Northern, Southern & Western Circuits', desc: 'From Kilimanjaro peaks to Mikumi, Ruaha, and Mahale chimpanzees — customized 1 to 21 day itineraries.' },
+      { type: 'image', src: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1600&q=80', title: 'Zanzibar Beach & Historical Stone Town Escape', desc: 'Relax on white-sand beaches, explore historical sites, and combine bush safaris with island luxury.' }
+    ];
+
+    const defaultPackages = [
+      { id: 1, category: 'Tanzania', badge: 'Northern Circuit | 6 Days', title: 'Tanzania Northern Circuit Classic Safari', desc: 'Explore Serengeti National Park, Ngorongoro Crater, Tarangire, and Lake Manyara in a 4x4 pop-up roof cruiser.', price: 'From $1,350', image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80' },
+      { id: 2, category: 'Tanzania', badge: 'Southern Circuit | 4 Days', title: 'Mikumi, Nyerere (Selous) & Ruaha Safari', desc: 'Accessible via SGR train or flight from Dar es Salaam. Ideal for uncrowded game drives and boat safaris.', price: 'From $780', image: 'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=800&q=80' },
+      { id: 3, category: 'Tanzania', badge: 'Western Circuit | 7 Days', title: 'Katavi & Mahale Chimpanzee Trekking', desc: 'Remote wilderness expedition along Lake Tanganyika featuring wild chimpanzee tracking and pristine savannahs.', price: 'From $2,400', image: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80' },
+      { id: 4, category: 'Kenya', badge: 'Kenya | 5 Days', title: 'Maasai Mara Safari & Nairobi City Bus Tour', desc: 'Big Five game drives in Maasai Mara paired with a guided Nairobi City Bus Tour, Giraffe Centre, and local cuisine.', price: 'From $950', image: 'https://images.unsplash.com/photo-1547970810-dc1eac37d174?auto=format&fit=crop&w=800&q=80' },
+      { id: 5, category: 'Uganda', badge: 'Uganda | 4 Days', title: 'Queen Elizabeth National Park Adventure', desc: 'Spot tree-climbing lions in Ishasha, Kazinga Channel boat cruise, and chimpanzee tracking in Kyambura Gorge.', price: 'From $890', image: 'https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=800&q=80' },
+      { id: 6, category: 'Zanzibar', badge: 'Beach & History | 5 Days', title: 'Zanzibar Beach Tour & Historical Sites', desc: 'Guided Stone Town UNESCO historical tour, Prison Island, Spice Farms, and beach relaxation in Nungwi & Kendwa.', price: 'From $650', image: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=800&q=80' },
+      { id: 7, category: 'Mix', badge: '1–21 Days | Multi-Activity', title: 'Ultimate East Africa Mix Package', desc: 'Combine Game Drives + Mt. Kilimanjaro/Meru Day Hike + Cultural Village + Traditional Culinary + Zanzibar Beach.', price: 'From $1,590', image: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=800&q=80' },
+      { id: 8, category: 'Budget', badge: 'Mid-Range Offer', title: '3 Days Mikumi & Udzungwa Special Offer', desc: 'Affordable group or private safari package including SGR train transfers, lodge/camp stay, and park fees.', price: 'From $550', image: 'https://images.unsplash.com/photo-1504173010664-32509aeebb62?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const defaultVehicles = [
+      { id: 1, title: 'Taxi & Executive Van (Alphard)', badge: 'City & Airport', desc: 'Comfortable air-conditioned sedans and Toyota Alphard executive vans for airport transfers, SGR station pickups, and city errands.', price: 'From $25 / trip', image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80' },
+      { id: 2, title: '4x4 Pop-Up Roof Safari Land Cruiser', badge: 'Off-Road 4x4', desc: 'Custom extended 4x4 safari vehicles equipped with pop-up game viewing roofs, charging ports, cooler box, and high-clearance suspension.', price: 'From $180 / day', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80' },
+      { id: 3, title: 'Coaster Bus (Group Transport)', badge: '10+ Guests', desc: 'Spacious 25–30 seater Coaster buses ideal for corporate teams, wedding guests, school trips, and large tour delegations.', price: 'From $150 / day', image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const defaultAccommodations = [
+      { id: 1, title: 'Hotels, Lodges & Villas', badge: 'Comfort & Luxury', desc: 'Handpicked city hotels, wildlife view lodges inside national parks, and private coastal villas across Tanzania & Zanzibar.', image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80' },
+      { id: 2, title: 'Airbnb, Hostels & Tented Camps', badge: 'Authentic & Outdoor', desc: 'Verified short-stay Airbnb apartments, budget hostels, and immersive wilderness campsites.', image: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80' },
+      { id: 3, title: 'Restaurants & Traditional Cuisine', badge: 'Culinary Experience', desc: 'Dine at top-rated Swahili and international restaurants or book a traditional Tanzanian culinary tasting tour.', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const defaultReviews = [
+      { id: 1, author: 'David & Claire K. — Germany', trip: '11 Days Kenya & Tanzania Safari', text: 'Everything from the 4x4 safari vehicle to our lodges in Serengeti and Maasai Mara was seamless. Truly unforgettable!' },
+      { id: 2, author: 'Amina H. — United Arab Emirates', trip: 'Zanzibar & Mikumi SGR Combo', text: 'The SGR electric train from Dar es Salaam to Morogoro was super smooth, and our Zanzibar beach hotel was paradise.' },
+      { id: 3, author: 'Marcus T. — USA', trip: 'Kilimanjaro & Northern Circuit', text: 'Professional guides, transparent payment guide, and great traditional Tanzanian food experiences.' }
+    ];
+
+    let slides = JSON.parse(localStorage.getItem('tz_slides')) || defaultSlides;
+    let packages = JSON.parse(localStorage.getItem('tz_packages')) || defaultPackages;
+    let vehicles = JSON.parse(localStorage.getItem('tz_vehicles')) || defaultVehicles;
+    let accommodations = JSON.parse(localStorage.getItem('tz_accommodations')) || defaultAccommodations;
+    let reviews = JSON.parse(localStorage.getItem('tz_reviews')) || defaultReviews;
+    let slideDuration = parseInt(localStorage.getItem('tz_slide_duration')) || 5;
+    let currentSlideIndex = 0;
+    let slideTimer = null;
+    let isAdminLoggedIn = false;
+
+    function saveState() {
+      localStorage.setItem('tz_slides', JSON.stringify(slides));
+      localStorage.setItem('tz_packages', JSON.stringify(packages));
+      localStorage.setItem('tz_vehicles', JSON.stringify(vehicles));
+      localStorage.setItem('tz_accommodations', JSON.stringify(accommodations));
+      localStorage.setItem('tz_reviews', JSON.stringify(reviews));
+      localStorage.setItem('tz_slide_duration', slideDuration);
+    }
+
+    // HERO SLIDER
+    function renderSlider() {
+      const container = document.getElementById('hero-slides-container');
+      const dotsContainer = document.getElementById('hero-dots');
+      container.innerHTML = '';
+      dotsContainer.innerHTML = '';
+
+      slides.forEach((slide, idx) => {
+        const div = document.createElement('div');
+        div.className = 'slide' + (idx === currentSlideIndex ? ' active' : '');
+        div.innerHTML = slide.type === 'video' ? `<video src="${slide.src}" autoplay muted loop playsinline></video>` : `<img src="${slide.src}" alt="${slide.title}" />`;
+        container.appendChild(div);
+
+        const dot = document.createElement('span');
+        dot.className = 'dot' + (idx === currentSlideIndex ? ' active' : '');
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+
+      if (slides[currentSlideIndex]) {
+        document.getElementById('hero-title').textContent = slides[currentSlideIndex].title;
+        document.getElementById('hero-desc').textContent = slides[currentSlideIndex].desc;
+      }
+    }
+
+    function changeSlide(step) {
+      currentSlideIndex = (currentSlideIndex + step + slides.length) % slides.length;
+      renderSlider();
+      resetSlideTimer();
+    }
+
+    function goToSlide(index) {
+      currentSlideIndex = index;
+      renderSlider();
+      resetSlideTimer();
+    }
+
+    function resetSlideTimer() {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => changeSlide(1), slideDuration * 1000);
+    }
+
+    // RENDER PACKAGES
+    function renderPackages(filter = 'All') {
+      const grid = document.getElementById('packages-grid');
+      const footerPosts = document.getElementById('footer-latest-posts');
+      grid.innerHTML = '';
+      footerPosts.innerHTML = '';
+
+      const filtered = filter === 'All' ? packages : packages.filter(p => p.category.toLowerCase().includes(filter.toLowerCase()) || (filter === 'DayTrip' && p.category === 'Mix'));
+
+      filtered.forEach(pkg => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${pkg.image}" alt="${pkg.title}" />
+          <div class="card-body">
+            <span class="badge">${pkg.badge}</span>
+            <h3>${pkg.title}</h3>
+            <p>${pkg.desc}</p>
+            <div class="card-footer">
+              <span class="price">${pkg.price}</span>
+              <a href="#booking" class="btn-primary" onclick="preselectService('Tour Safari')">Book Safari</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      packages.slice(0, 4).forEach(pkg => {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="#packages">${pkg.title}</a>`;
+        footerPosts.appendChild(li);
+      });
+    }
+
+    function filterPackages(category, btn) {
+      if (btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderPackages(category);
+    }
+
+    // RENDER VEHICLES
+    function renderVehicles() {
+      const grid = document.getElementById('transport-grid');
+      grid.innerHTML = '';
+      vehicles.forEach(veh => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${veh.image}" alt="${veh.title}" />
+          <div class="card-body">
+            <span class="badge">${veh.badge}</span>
+            <h3>${veh.title}</h3>
+            <p>${veh.desc}</p>
+            <div class="card-footer">
+              <span class="price">${veh.price}</span>
+              <a href="#booking" class="btn-primary" onclick="preselectService('Car Hire / Transfer')">Book Ride</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // RENDER ACCOMMODATIONS
+    function renderAccommodations() {
+      const grid = document.getElementById('accommodation-grid');
+      grid.innerHTML = '';
+      accommodations.forEach(acc => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        if(acc.image) {
+          card.innerHTML = `<img src="${acc.image}" alt="${acc.title}" /><div class="card-body"><span class="badge">${acc.badge}</span><h3>${acc.title}</h3><p>${acc.desc}</p><a href="#booking" class="btn-primary" onclick="preselectService('Accommodation')">Reserve Stay</a></div>`;
+        } else {
+          card.innerHTML = `<div class="card-body"><span class="badge">${acc.badge}</span><h3>${acc.title}</h3><p>${acc.desc}</p><a href="#booking" class="btn-primary" onclick="preselectService('Accommodation')">Reserve Stay</a></div>`;
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    // RENDER REVIEWS
+    function renderReviews() {
+      const grid = document.getElementById('reviews-grid');
+      grid.innerHTML = '';
+      reviews.forEach(rev => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-body">
+            <span class="badge">★★★★★ Verified Traveler</span>
+            <h3>${rev.author}</h3>
+            <p style="font-style: italic;">"${rev.text}"</p>
+            <small style="color: var(--secondary); font-weight: 600;">Trip: ${rev.trip}</small>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function searchGoogleAccommodation() {
+      const type = document.getElementById('g-acc-type').value;
+      const loc = document.getElementById('g-acc-location').value.trim() || 'Morogoro';
+      window.open(`https://www.google.com/search?q=${encodeURIComponent(type + ' at ' + loc)}`, '_blank');
+    }
+
+    function preselectService(serviceName) {
+      const select = document.getElementById('serviceType');
+      for (let opt of select.options) {
+        if (opt.value === serviceName) {
+          select.value = serviceName;
+          break;
+        }
+      }
+    }
+
+    function submitReservation(e) {
+      e.preventDefault();
+      alert('Thank you! Your reservation request has been submitted successfully. We will review it and reply via theworldtzto@gmail.com or WhatsApp (+255 663 986 361).');
+      e.target.reset();
+    }
+
+    function openMagazineModal() { document.getElementById('magazineModal').style.display = 'block'; }
+    function openAdminLogin() {
+      document.getElementById('adminModal').style.display = 'block';
+      document.getElementById('admin-login-view').style.display = isAdminLoggedIn ? 'none' : 'block';
+      document.getElementById('admin-dashboard-view').style.display = isAdminLoggedIn ? 'block' : 'none';
+      if (isAdminLoggedIn) renderAdminLists();
+    }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function verifyAdminLogin() {
+      const pwd = document.getElementById('adminPasswordInput').value;
+      if (pwd === 'admin123') {
+        isAdminLoggedIn = true;
+        document.getElementById('admin-login-view').style.display = 'none';
+        document.getElementById('admin-dashboard-view').style.display = 'block';
+        document.getElementById('slideIntervalInput').value = slideDuration;
+        renderAdminLists();
+      } else {
+        alert('Incorrect password. Use: admin123');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      closeModal('adminModal');
+    }
+
+    function renderAdminLists() {
+      // Slides
+      const sList = document.getElementById('admin-slides-list');
+      sList.innerHTML = '';
+      slides.forEach((s, i) => {
+        sList.innerHTML += `<div class="admin-list-item"><div><strong>#${i+1}</strong> ${s.title}</div><button class="btn-danger" onclick="deleteSlide(${i})">Delete</button></div>`;
+      });
+
+      // Packages
+      const pList = document.getElementById('admin-packages-list');
+      pList.innerHTML = '';
+      packages.forEach((p, i) => {
+        pList.innerHTML += `<div class="admin-list-item"><div><strong>${p.title}</strong> (${p.price})</div><button class="btn-danger" onclick="deletePackage(${i})">Delete</button></div>`;
+      });
+
+      // Vehicles
+      const vList = document.getElementById('admin-vehicles-list');
+      vList.innerHTML = '';
+      vehicles.forEach((v, i) => {
+        vList.innerHTML += `<div class="admin-list-item"><div><strong>${v.title}</strong> (${v.price})</div><button class="btn-danger" onclick="deleteVehicle(${i})">Delete</button></div>`;
+      });
+
+      // Accommodations
+      const aList = document.getElementById('admin-accommodations-list');
+      aList.innerHTML = '';
+      accommodations.forEach((a, i) => {
+        aList.innerHTML += `<div class="admin-list-item"><div><strong>${a.title}</strong></div><button class="btn-danger" onclick="deleteAccommodation(${i})">Delete</button></div>`;
+      });
+
+      // Reviews
+      const rList = document.getElementById('admin-reviews-list');
+      rList.innerHTML = '';
+      reviews.forEach((r, i) => {
+        rList.innerHTML += `<div class="admin-list-item"><div><strong>${r.author}</strong>: "${r.text}"</div><button class="btn-danger" onclick="deleteReview(${i})">Remove</button></div>`;
+      });
+    }
+
+    function addBackgroundMedia() {
+      const url = document.getElementById('bgUrlInput').value.trim();
+      const title = document.getElementById('bgTitleInput').value.trim() || 'New Safari View';
+      if(url) {
+        slides.push({ type: 'image', src: url, title, desc: 'East Africa Safari' });
+        saveState(); renderSlider(); renderAdminLists();
+      } else {
+        alert('Please enter a valid image URL.');
+      }
+    }
+    function deleteSlide(i) { slides.splice(i, 1); saveState(); renderSlider(); renderAdminLists(); }
+    function updateSlideTiming() { slideDuration = parseInt(document.getElementById('slideIntervalInput').value); saveState(); resetSlideTimer(); }
+
+    function addPackage() {
+      const title = document.getElementById('pkgTitle').value.trim();
+      if(!title) return;
+      packages.unshift({ id: Date.now(), title, category: document.getElementById('pkgCategory').value, badge: document.getElementById('pkgBadge').value, price: document.getElementById('pkgPrice').value, image: document.getElementById('pkgImage').value, desc: document.getElementById('pkgDesc').value });
+      saveState(); renderPackages(); renderAdminLists();
+    }
+    function deletePackage(i) { packages.splice(i, 1); saveState(); renderPackages(); renderAdminLists(); }
+
+    function addVehicle() {
+      const title = document.getElementById('vehTitle').value.trim();
+      if(!title) return;
+      vehicles.unshift({ id: Date.now(), title, badge: document.getElementById('vehBadge').value, price: document.getElementById('vehPrice').value, image: document.getElementById('vehImage').value, desc: document.getElementById('vehDesc').value });
+      saveState(); renderVehicles(); renderAdminLists();
+    }
+    function deleteVehicle(i) { vehicles.splice(i, 1); saveState(); renderVehicles(); renderAdminLists(); }
+
+    function addAccommodation() {
+      const title = document.getElementById('accTitle').value.trim();
+      if(!title) return;
+      accommodations.unshift({ id: Date.now(), title, badge: document.getElementById('accBadge').value, image: document.getElementById('accImage').value, desc: document.getElementById('accDesc').value });
+      saveState(); renderAccommodations(); renderAdminLists();
+    }
+    function deleteAccommodation(i) { accommodations.splice(i, 1); saveState(); renderAccommodations(); renderAdminLists(); }
+
+    function addReview() {
+      const author = document.getElementById('revAuthor').value.trim();
+      const text = document.getElementById('revText').value.trim();
+      if(!author || !text) return;
+      reviews.unshift({ id: Date.now(), author, trip: document.getElementById('revTrip').value, text });
+      saveState(); renderReviews(); renderAdminLists();
+    }
+    function deleteReview(i) { reviews.splice(i, 1); saveState(); renderReviews(); renderAdminLists(); }
+
+    // INIT
+    renderSlider();
+    resetSlideTimer();
+    renderPackages();
+    renderVehicles();
+    renderAccommodations();
+    renderReviews();
+  </script>
+</body>
+</html>
